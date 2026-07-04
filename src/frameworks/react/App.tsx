@@ -1,8 +1,19 @@
 import { type JSX, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { RootLayout } from "./layouts/RootLayout";
-import { About, ArticleDetails, ArticleList, Game, Home, NewsList, NotFound, ProgrammingProfileHome } from "./pages";
-import { NewsDetails } from "./pages/news/NewsDetails";
+import {
+	About,
+	ArticleDetails,
+	ArticleList,
+	Game,
+	Home,
+	MountainProfileMap,
+	NewsDetails,
+	NewsList,
+	NotFound,
+	ProgrammingProfileHome,
+} from "./pages";
+import "leaflet/dist/leaflet.css";
 
 export const App = (): JSX.Element => {
 	return (
@@ -18,6 +29,7 @@ export const App = (): JSX.Element => {
 					<Route path="/articles/:id" element={<ArticleDetails />} />
 					<Route path="/game" element={<Game />} />
 					<Route path="/programming" element={<ProgrammingProfileHome />} />
+					<Route path="/mountain" element={<MountainProfileMap />} />
 					<Route path="*" element={<NotFound />} />
 				</Route>
 			</Routes>
