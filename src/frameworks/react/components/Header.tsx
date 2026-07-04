@@ -9,27 +9,44 @@ import {
 	ListItem,
 	ListItemButton,
 	ListItemText,
+	Menu,
+	MenuItem,
 	Toolbar,
 	Typography,
 } from "@mui/material";
-import { useState } from "react";
-import type { JSX } from "react";
+import { type JSX, useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
-import { HamburgerIcon } from "./Icons";
+import { HamburgerIcon, MoreVertIcon } from "./Icons";
 
 export const Header = (): JSX.Element => {
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+	const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
 	const toggleMobileMenu = (open: boolean) => (): void => {
 		setIsMobileMenuOpen(open);
 	};
 
-	const menuItems = [
+	const handleOpenMenu = (event: React.MouseEvent<HTMLButtonElement>): void => {
+		setAnchorEl(event.currentTarget);
+	};
+
+	const handleCloseMenu = (): void => {
+		setAnchorEl(null);
+	};
+
+	const mainMenuItems = [
 		{ label: "ゲーム", to: "/game" },
 		{ label: "プログラミング", to: "/programming" },
+		{ label: "登山", to: "/mountain" },
+	];
+
+	const subMenuItems = [
 		{ label: "記事", to: "/articles" },
 		{ label: "ニュース", to: "/news" },
 	];
+
+	// Combine all items for the mobile drawer navigation
+	const allMenuItems = [...mainMenuItems, ...subMenuItems];
 
 	return (
 		<AppBar position="fixed">
@@ -44,29 +61,47 @@ export const Header = (): JSX.Element => {
 					</Link>
 				</Typography>
 
-				{/* Desktop Navigation Links - Hidden on extra small screens */}
+				{/* Desktop Navigation Links */}
 				<Box
 					sx={{
 						display: { xs: "none", sm: "flex" },
 						alignItems: "center",
-						gap: 1,
 					}}
 				>
-					{menuItems.map((item, index) => (
+					{/* Main Items */}
+					{mainMenuItems.map((item) => (
 						<Box key={item.to} display="flex" alignItems="center">
 							<Button color="inherit" component={RouterLink} to={item.to}>
 								{item.label}
 							</Button>
-							{index < menuItems.length - 1 && (
-								<Typography component="span" color="inherit" sx={{ opacity: 0.7, ml: 1 }}>
-									/
-								</Typography>
-							)}
+							<Typography component="span" color="inherit" sx={{ opacity: 0.7, ml: 1 }}>
+								/
+							</Typography>
 						</Box>
 					))}
+
+					{/* "More" Dropdown Menu Trigger */}
+					<Box display="flex" alignItems="center">
+						<Button
+							color="inherit"
+							aria-controls={anchorEl ? "more-menu" : undefined}
+							aria-haspopup="true"
+							aria-expanded={anchorEl ? "true" : undefined}
+							onClick={handleOpenMenu}
+						>
+							<MoreVertIcon />
+						</Button>
+						<Menu id="more-menu" anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleCloseMenu}>
+							{subMenuItems.map((item) => (
+								<MenuItem key={item.to} component={RouterLink} to={item.to} onClick={handleCloseMenu}>
+									{item.label}
+								</MenuItem>
+							))}
+						</Menu>
+					</Box>
 				</Box>
 
-				{/* Mobile Hamburger Button - Visible only on extra small screens */}
+				{/* Mobile Hamburger Button */}
 				<IconButton
 					color="inherit"
 					aria-label="open drawer"
@@ -83,7 +118,7 @@ export const Header = (): JSX.Element => {
 					open={isMobileMenuOpen}
 					onClose={toggleMobileMenu(false)}
 					ModalProps={{
-						keepMounted: true, // Better open performance on mobile.
+						keepMounted: true,
 					}}
 				>
 					<Box
@@ -93,7 +128,7 @@ export const Header = (): JSX.Element => {
 						onKeyDown={toggleMobileMenu(false)}
 					>
 						<List>
-							{menuItems.map((item) => (
+							{allMenuItems.map((item) => (
 								<ListItem key={item.to} disablePadding>
 									<ListItemButton component={RouterLink} to={item.to}>
 										<ListItemText primary={item.label} />
