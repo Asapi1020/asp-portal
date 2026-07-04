@@ -291,7 +291,7 @@ export const Home = (): JSX.Element => {
 								お勉強
 							</Typography>
 							<Typography variant="body2" sx={{ color: "text.secondary" }}>
-								解るお勉強は得意です。
+								所謂お勉強は得意です。
 								<br />
 								中学生で漢検2級、高校生で英検2級を取得しました。
 								<br />
