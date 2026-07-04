@@ -45,11 +45,11 @@ const HEAD_CELLS: readonly HeadCell[] = [
 const createCustomIcon = (): L.DivIcon => {
 	return L.divIcon({
 		html: `
-            <div style="position: relative; width: 24px; height: 24px; display: flex; justify-content: center; align-items: center;">
-                <div style="position: absolute; width: 24px; height: 24px; background-color: #e53935; border-radius: 50%; opacity: 0.3;"></div>
-                <div style="position: absolute; width: 12px; height: 12px; background-color: #e53935; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 4px rgba(0,0,0,0.3);"></div>
-            </div>
-        `,
+			<div style="position: relative; width: 24px; height: 24px; display: flex; justify-content: center; align-items: center;">
+				<div style="position: absolute; width: 24px; height: 24px; background-color: #e53935; border-radius: 50%; opacity: 0.3;"></div>
+				<div style="position: absolute; width: 12px; height: 12px; background-color: #e53935; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 4px rgba(0,0,0,0.3);"></div>
+			</div>
+		`,
 		className: "custom-mountain-marker",
 		iconSize: [24, 24],
 		iconAnchor: [12, 12],
@@ -59,13 +59,13 @@ const createCustomIcon = (): L.DivIcon => {
 const createEdgeIcon = (angle: number): L.DivIcon => {
 	return L.divIcon({
 		html: `
-            <div style="position: relative; width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; cursor: pointer;">
-                <div style="position: absolute; width: 32px; height: 32px; background-color: #e53935; border-radius: 50%; opacity: 0.2; box-shadow: 0 0 6px rgba(0,0,0,0.4);"></div>
-                <div style="transform: rotate(${angle}deg); color: #e53935; font-size: 16px; font-weight: bold; display: flex; justify-content: center; align-items: center; line-height: 1;">
-                    ▲
-                </div>
-            </div>
-        `,
+			<div style="position: relative; width: 32px; height: 32px; display: flex; justify-content: center; align-items: center; cursor: pointer;">
+				<div style="position: absolute; width: 32px; height: 32px; background-color: #e53935; border-radius: 50%; opacity: 0.2; box-shadow: 0 0 6px rgba(0,0,0,0.4);"></div>
+				<div style="transform: rotate(${angle}deg); color: #e53935; font-size: 16px; font-weight: bold; display: flex; justify-content: center; align-items: center; line-height: 1;">
+					▲
+				</div>
+			</div>
+		`,
 		className: "custom-edge-marker",
 		iconSize: [32, 32],
 		iconAnchor: [16, 16],
@@ -77,7 +77,6 @@ interface MapEdgeIndicatorsProps {
 	readonly targetMountain: Mountain | null;
 }
 
-// --- Sub-component to process bounds, render edge marks, and handle centering ---
 const MapEdgeIndicators = ({ mountains, targetMountain }: MapEdgeIndicatorsProps): JSX.Element => {
 	const [indicators, setIndicators] = useState<readonly EdgeIndicator[]>([]);
 
@@ -128,7 +127,6 @@ const MapEdgeIndicators = ({ mountains, targetMountain }: MapEdgeIndicatorsProps
 		updateIndicators();
 	}, [mountains]);
 
-	// Handle map flying when a table row is clicked
 	useEffect(() => {
 		if (targetMountain) {
 			window.scrollTo({
@@ -180,7 +178,6 @@ const MapEdgeIndicators = ({ mountains, targetMountain }: MapEdgeIndicatorsProps
 	);
 };
 
-// --- Main Map Component ---
 export const MountainProfileMap = (): JSX.Element => {
 	const [mapReady, setMapReady] = useState<boolean>(false);
 	const [order, setOrder] = useState<Order>("desc");
@@ -228,36 +225,63 @@ export const MountainProfileMap = (): JSX.Element => {
 	const markerIcon = createCustomIcon();
 
 	return (
-		<Container>
+		<Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 }, py: { xs: 2, sm: 0 } }}>
 			<Box
 				sx={{
 					position: "relative",
 					width: "100%",
-					height: "calc(100vh - 64px - 24px * 2)",
-					minHeight: "500px",
+					height: {
+						xs: "400px",
+						sm: "500px",
+						md: "calc(100vh - 64px - 48px)",
+					},
+					minHeight: { xs: "350px", sm: "450px" },
 					backgroundColor: "#f5f5f5",
 					overflow: "hidden",
+					borderRadius: { xs: 1, sm: 2 },
+					boxShadow: "0px 4px 12px rgba(0,0,0,0.05)",
+					"& .leaflet-control-attribution": {
+						fontSize: { xs: "9px", sm: "11px" },
+						padding: { xs: "2px 4px", sm: "0 5px" },
+						lineHeight: { xs: 1.2, sm: 1.5 },
+						maxWidth: { xs: "70%", sm: "none" },
+						whiteSpace: { xs: "nowrap", sm: "normal" },
+						overflow: { xs: "hidden", sm: "visible" },
+						textOverflow: { xs: "ellipsis", sm: "clip" },
+					},
 				}}
 			>
 				<GridBackground />
 
-				{/* Floating UI Panel */}
+				{/* Floating UI Panel - Responsive positioning to prevent overlapping Leaflet controls */}
 				<Box
 					sx={{
 						position: "absolute",
-						top: 8,
-						left: 64,
+						top: { xs: 8, sm: 12 },
+						left: { xs: 52, sm: 64 },
+						right: { xs: 8, sm: "auto" },
 						height: "auto",
 						zIndex: 1000,
 						backgroundColor: "rgba(255, 255, 255, 0.9)",
 						backdropFilter: "blur(4px)",
-						padding: "12px 16px",
-						borderRadius: 2,
+						padding: { xs: "6px 12px", sm: "12px 16px" },
+						borderRadius: 1.5,
 						boxShadow: "0px 2px 8px rgba(0,0,0,0.15)",
 						pointerEvents: "auto",
 					}}
 				>
-					<Typography variant="h6" component="div" sx={{ fontWeight: "bold", color: "#333" }}>
+					<Typography
+						variant="h6"
+						component="div"
+						sx={{
+							fontWeight: "bold",
+							color: "#333",
+							fontSize: { xs: "0.9rem", sm: "1.25rem" },
+							whiteSpace: "nowrap",
+							overflow: "hidden",
+							textOverflow: "ellipsis",
+						}}
+					>
 						これまでに登った山
 					</Typography>
 				</Box>
@@ -298,7 +322,7 @@ export const MountainProfileMap = (): JSX.Element => {
 						</Marker>
 					))}
 
-					{/* 2. 動的に表示するポップアップ (テーブルクリック時に表示) */}
+					{/* 2. Dynamic popup displayed on table row click */}
 					{selectedMountain && (
 						<Popup
 							position={selectedMountain.coordinates}
@@ -331,8 +355,18 @@ export const MountainProfileMap = (): JSX.Element => {
 				</MapContainer>
 			</Box>
 
-			<TableContainer component={Paper} sx={{ maxWidth: "100%", overflowX: "auto", mt: 4 }}>
-				<Table aria-label="mountain data table">
+			{/* Table Container - Handled horizontally scrollable structure for narrow viewport */}
+			<TableContainer
+				component={Paper}
+				sx={{
+					maxWidth: "100%",
+					overflowX: "auto",
+					mt: { xs: 2, sm: 4 },
+					borderRadius: { xs: 1, sm: 2 },
+					boxShadow: "0px 2px 8px rgba(0,0,0,0.08)",
+				}}
+			>
+				<Table aria-label="mountain data table" size="medium">
 					<TableHead>
 						<TableRow>
 							{HEAD_CELLS.map((headCell) => (
@@ -340,6 +374,13 @@ export const MountainProfileMap = (): JSX.Element => {
 									key={headCell.constId}
 									align={headCell.align}
 									sortDirection={orderBy === headCell.constId ? order : false}
+									sx={{
+										px: { xs: 1.5, sm: 2 },
+										py: { xs: 1.5, sm: 2 },
+										whiteSpace: "nowrap",
+										fontWeight: "bold",
+										backgroundColor: "#060606",
+									}}
 								>
 									<TableSortLabel
 										active={orderBy === headCell.constId}
@@ -367,12 +408,31 @@ export const MountainProfileMap = (): JSX.Element => {
 									}}
 									sx={{ cursor: "pointer" }}
 								>
-									<TableCell component="th" scope="row">
+									<TableCell
+										component="th"
+										scope="row"
+										sx={{ px: { xs: 1.5, sm: 2 }, py: { xs: 1.5, sm: 2 }, whiteSpace: "nowrap" }}
+									>
 										{mountain.name}
 									</TableCell>
-									<TableCell align="right">{mountain.elevation.toLocaleString()}</TableCell>
-									<TableCell align="center">{mountain.visitedDate}</TableCell>
-									<TableCell align="right">{displayAscentCount}</TableCell>
+									<TableCell
+										align="right"
+										sx={{ px: { xs: 1.5, sm: 2 }, py: { xs: 1.5, sm: 2 }, whiteSpace: "nowrap" }}
+									>
+										{mountain.elevation.toLocaleString()}
+									</TableCell>
+									<TableCell
+										align="center"
+										sx={{ px: { xs: 1.5, sm: 2 }, py: { xs: 1.5, sm: 2 }, whiteSpace: "nowrap" }}
+									>
+										{mountain.visitedDate}
+									</TableCell>
+									<TableCell
+										align="right"
+										sx={{ px: { xs: 1.5, sm: 2 }, py: { xs: 1.5, sm: 2 }, whiteSpace: "nowrap" }}
+									>
+										{displayAscentCount}
+									</TableCell>
 								</TableRow>
 							);
 						})}
@@ -381,7 +441,7 @@ export const MountainProfileMap = (): JSX.Element => {
 			</TableContainer>
 
 			<Alert
-				severity={"info"}
+				severity="info"
 				sx={{
 					width: "100%",
 					alignItems: "center",
@@ -390,9 +450,13 @@ export const MountainProfileMap = (): JSX.Element => {
 						width: "100%",
 					},
 					mt: 2,
+					borderRadius: { xs: 1, sm: 1.5 },
 				}}
 			>
-				<Typography variant="body2" sx={{ fontWeight: 500, lineHeight: 1.5 }}>
+				<Typography
+					variant="body2"
+					sx={{ fontWeight: 500, lineHeight: 1.5, fontSize: { xs: "0.8rem", sm: "0.875rem" } }}
+				>
 					今後、いくつかの山行記録の詳細ページを追加予定です。
 				</Typography>
 			</Alert>
