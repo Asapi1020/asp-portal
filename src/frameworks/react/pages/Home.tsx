@@ -13,6 +13,7 @@ import {
 	Typography,
 } from "@mui/material";
 import GekoTaro from "@this/assets/gekotaro_512.png";
+import { Thumbnail } from "@this/domain";
 import { useAppContext } from "@this/frameworks/helpers";
 import type { JSX } from "react";
 import { Link as RouterLink } from "react-router-dom";
@@ -202,7 +203,7 @@ export const Home = (): JSX.Element => {
 				{/* Game Card */}
 				<Card sx={{ width: "100%", maxWidth: 500 }}>
 					<CardActionArea component={RouterLink} to="/game">
-						<CardMedia component="img" height="140" image="https://i.imgur.com/GI7cZBC.jpeg" alt="game" />
+						<CardMedia component="img" height="140" image={Thumbnail.Game} alt="game" />
 						<CardContent>
 							<Typography gutterBottom variant="h5" component="div">
 								ゲーム
@@ -221,7 +222,7 @@ export const Home = (): JSX.Element => {
 				{/* Programming Card */}
 				<Card sx={{ width: "100%", maxWidth: 500 }}>
 					<CardActionArea component={RouterLink} to="/programming">
-						<CardMedia component="img" height="140" image="https://i.imgur.com/1ppHBfH.png" alt="programming" />
+						<CardMedia component="img" height="140" image={Thumbnail.Programming} alt="programming" />
 						<CardContent>
 							<Typography gutterBottom variant="h5" component="div">
 								プログラミング
@@ -242,7 +243,7 @@ export const Home = (): JSX.Element => {
 				{/* Mountain Card */}
 				<Card sx={{ width: "100%", maxWidth: 500 }}>
 					<CardActionArea component={RouterLink} to="/mountain">
-						<CardMedia component="img" height="140" image="https://i.imgur.com/QnZxGKm.jpeg" alt="mountain" />
+						<CardMedia component="img" height="140" image={Thumbnail.Mountain} alt="mountain" />
 						<CardContent>
 							<Typography gutterBottom variant="h5" component="div">
 								登山
@@ -263,7 +264,7 @@ export const Home = (): JSX.Element => {
 				{/* Music Card */}
 				<Card sx={{ width: "100%", maxWidth: 500 }}>
 					<CardActionArea component={RouterLink} to="/music">
-						<CardMedia component="img" height="140" image="https://i.imgur.com/VmpSpUg.jpeg" alt="music" />
+						<CardMedia component="img" height="140" image={Thumbnail.Music} alt="music" />
 						<CardContent>
 							<Typography gutterBottom variant="h5" component="div">
 								音楽
@@ -284,7 +285,7 @@ export const Home = (): JSX.Element => {
 				{/* Study Card */}
 				<Card sx={{ width: "100%", maxWidth: 500 }}>
 					<CardActionArea component={RouterLink} to="/study">
-						<CardMedia component="img" height="140" image="https://i.imgur.com/mx4bOls.jpeg" alt="study" />
+						<CardMedia component="img" height="140" image={Thumbnail.Study} alt="study" />
 						<CardContent>
 							<Typography gutterBottom variant="h5" component="div">
 								お勉強

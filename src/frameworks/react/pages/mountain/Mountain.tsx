@@ -1,6 +1,7 @@
 import {
 	Alert,
 	Box,
+	Button,
 	CircularProgress,
 	Container,
 	Paper,
@@ -19,6 +20,8 @@ import L from "leaflet";
 import { type JSX, useEffect, useMemo, useState } from "react";
 import { MapContainer, Marker, Popup, TileLayer, Tooltip, useMapEvents } from "react-leaflet";
 import { GridBackground } from "../../components/Background";
+import { YamapIcon } from "../../components/Icons";
+import { theme } from "../../theme";
 
 interface EdgeIndicator {
 	mountain: Mountain;
@@ -460,6 +463,34 @@ export const MountainProfileMap = (): JSX.Element => {
 					今後、いくつかの山行記録の詳細ページを追加予定です。
 				</Typography>
 			</Alert>
+
+			<Box mt={3} display="flex" justifyContent="center">
+				<Button
+					component="a"
+					href="https://yamap.com/users/1301622"
+					target="_blank"
+					rel="noopener noreferrer"
+					variant="contained"
+					startIcon={<YamapIcon />}
+					sx={{
+						px: 3,
+						py: 1.5,
+						borderRadius: 2,
+						textTransform: "none",
+						fontWeight: 600,
+						fontSize: { xs: "0.85rem", sm: "0.9rem" },
+						boxShadow: 1,
+						backgroundColor: theme.palette.grey[900],
+						color: theme.palette.common.white,
+						"&:hover": {
+							backgroundColor: theme.palette.grey[800],
+							boxShadow: 2,
+						},
+					}}
+				>
+					YAMAPで登山記録の詳細を見る
+				</Button>
+			</Box>
 		</Container>
 	);
 };

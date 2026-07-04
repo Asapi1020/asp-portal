@@ -1,4 +1,4 @@
-import { Category, type News } from "@this/domain";
+import { Category, type News, Thumbnail } from "@this/domain";
 
 export const newsList: News[] = [
 	{
@@ -12,21 +12,21 @@ export const newsList: News[] = [
 		title: "ゲームページv1.0.0を公開しました",
 		category: Category.GAME,
 		createdAt: new Date("2025-06-14"),
-		imageUrl: "https://i.imgur.com/GI7cZBC.jpeg",
+		imageUrl: Thumbnail.Game,
 	},
 	{
 		id: "002-game",
 		title: "ゲームページv1.1.0を公開しました",
 		category: Category.GAME,
 		createdAt: new Date("2026-03-27"),
-		imageUrl: "https://i.imgur.com/GI7cZBC.jpeg",
+		imageUrl: Thumbnail.Game,
 	},
 	{
 		id: "003-programming",
 		title: "プログラミングページv1.0.0を公開しました",
 		category: Category.PROGRAMMING,
 		createdAt: new Date("2026-04-04"),
-		imageUrl: "https://i.imgur.com/1ppHBfH.png",
+		imageUrl: Thumbnail.Programming,
 	},
 	{
 		id: "004-article",
@@ -47,5 +47,12 @@ export const newsList: News[] = [
 		title: "レスポンシブデザインを導入しました",
 		category: Category.GENERAL,
 		createdAt: new Date("2026-06-29"),
+	},
+	{
+		id: "007-mountain",
+		title: "登山ページv1.0.0を公開しました",
+		category: Category.MOUNTAIN,
+		createdAt: new Date("2026-07-04"),
+		imageUrl: Thumbnail.Mountain,
 	},
 ];
