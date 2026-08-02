@@ -38,6 +38,7 @@ export const Header = (): JSX.Element => {
 		{ label: "ゲーム", to: "/game" },
 		{ label: "プログラミング", to: "/programming" },
 		{ label: "登山", to: "/mountain" },
+		{ label: "音楽", to: "/music" },
 	];
 
 	const subMenuItems = [

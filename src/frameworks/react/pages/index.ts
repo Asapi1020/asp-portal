@@ -6,3 +6,4 @@ export * from "./game";
 export * from "./programming";
 export * from "./articles";
 export * from "./mountain";
+export * from "./music";

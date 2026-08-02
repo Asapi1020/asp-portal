@@ -5,13 +5,16 @@ import {
 	About,
 	ArticleDetails,
 	ArticleList,
+	ElectonePage,
 	Game,
 	Home,
 	MountainProfileMap,
+	MusicHome,
 	NewsDetails,
 	NewsList,
 	NotFound,
 	ProgrammingProfileHome,
+	RecommendedMusic,
 } from "./pages";
 import "leaflet/dist/leaflet.css";
 
@@ -30,6 +33,9 @@ export const App = (): JSX.Element => {
 					<Route path="/game" element={<Game />} />
 					<Route path="/programming" element={<ProgrammingProfileHome />} />
 					<Route path="/mountain" element={<MountainProfileMap />} />
+					<Route path="/music" element={<MusicHome />} />
+					<Route path="/music/electone" element={<ElectonePage />} />
+					<Route path="/music/recommend" element={<RecommendedMusic />} />
 					<Route path="*" element={<NotFound />} />
 				</Route>
 			</Routes>

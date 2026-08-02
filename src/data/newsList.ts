@@ -55,4 +55,12 @@ export const newsList: News[] = [
 		createdAt: new Date("2026-07-04"),
 		imageUrl: Thumbnail.Mountain,
 	},
+	{
+		id: "008-music",
+		title: "音楽ページv1.0.0を公開しました",
+		category: Category.MUSIC,
+		createdAt: new Date("2026-08-02"),
+		imageUrl: Thumbnail.Music,
+		directLink: "/music",
+	},
 ];
