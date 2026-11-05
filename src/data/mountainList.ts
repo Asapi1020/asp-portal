@@ -145,7 +145,7 @@ export const climbedMountains: Mountain[] = [
 		elevation: 1272,
 		coordinates: [35.4439, 139.1264],
 		visitedDate: "2017-05-20",
-		ascentCount: 5,
+		ascentCount: 6,
 	},
 	{
 		id: "oyama",
@@ -228,7 +228,7 @@ export const climbedMountains: Mountain[] = [
 		elevation: 1266,
 		coordinates: [35.7533, 139.1003],
 		visitedDate: "2024-05-18",
-		ascentCount: 2,
+		ascentCount: 3,
 	},
 	{
 		id: "tsukuba",
@@ -236,6 +236,7 @@ export const climbedMountains: Mountain[] = [
 		elevation: 877,
 		coordinates: [36.2253, 140.1067],
 		visitedDate: "2024-11-03",
+		ascentCount: 2,
 	},
 	{
 		id: "kurotake",
@@ -250,5 +251,12 @@ export const climbedMountains: Mountain[] = [
 		elevation: 960,
 		coordinates: [35.9314, 139.1558],
 		visitedDate: "2025-05-11",
+	},
+	{
+		id: "izugadake",
+		name: "伊豆ヶ岳",
+		elevation: 851,
+		coordinates: [35.9264, 139.16056],
+		visitedDate: "2026-10-18",
 	},
 ];

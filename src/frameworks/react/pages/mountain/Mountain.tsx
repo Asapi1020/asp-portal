@@ -48,14 +48,16 @@ const HEAD_CELLS: readonly HeadCell[] = [
 const createCustomIcon = (): L.DivIcon => {
 	return L.divIcon({
 		html: `
-			<div style="position: relative; width: 24px; height: 24px; display: flex; justify-content: center; align-items: center;">
-				<div style="position: absolute; width: 24px; height: 24px; background-color: #e53935; border-radius: 50%; opacity: 0.3;"></div>
-				<div style="position: absolute; width: 12px; height: 12px; background-color: #e53935; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 4px rgba(0,0,0,0.3);"></div>
-			</div>
-		`,
+            <div style="position: relative; width: 24px; height: 24px; margin-top: -12px; margin-left: -12px;">
+                <!-- 外側の波及エフェクト/シャドウ用円 -->
+                <div style="position: absolute; top: 0; left: 0; width: 24px; height: 24px; background-color: #e53935; border-radius: 50%; opacity: 0.3;"></div>
+                <!-- 中心点を示す実体の円 -->
+                <div style="position: absolute; top: 6px; left: 6px; width: 12px; height: 12px; background-color: #e53935; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 4px rgba(0,0,0,0.3);"></div>
+            </div>
+        `,
 		className: "custom-mountain-marker",
 		iconSize: [24, 24],
-		iconAnchor: [12, 12],
+		iconAnchor: [0, 0], // marginで調整するため原点を左上に固定
 	});
 };
 
@@ -299,8 +301,9 @@ export const MountainProfileMap = (): JSX.Element => {
 					style={{ width: "100%", height: "100%" }}
 				>
 					<TileLayer
-						attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-						url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+						attribution='&copy; <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>'
+						url="https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png"
+						maxZoom={18}
 					/>
 
 					{/* 1. Visible Mountains Markers */}
